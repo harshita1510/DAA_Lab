@@ -91,6 +91,11 @@ Lakshmangarh, Rajasthan
     <td>Implementing BFS</td>
     <td><a href="#program-9-implementing-bfs">Program 9</a></td>
   </tr>
+   <tr>
+    <td>10</td>
+    <td>Implementing DFS</td>
+    <td><a href="#program-10-implementing-dfs">Program 10</a></td>
+  </tr>
   
 </table>
 
@@ -626,4 +631,46 @@ bfs(graph, 'A')
 [Back to Index](#index)
 
 ---
+<div style="page-break-after: always;"></div>
 
+# Program 10: Implementing DFS
+
+## Aim
+
+To write a Python program to implement DFS.
+## Program
+
+```python
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+
+    if start not in visited:
+        print(start, end=" ")
+        visited.add(start)
+
+        for neighbor in graph[start]:
+            dfs(graph, neighbor, visited)
+
+
+# Graph representation using adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+print("DFS Traversal:")
+dfs(graph, 'A')
+```
+
+## Sample Output
+
+<img width="149" height="113" alt="image" src="https://github.com/user-attachments/assets/34dcd450-7592-436c-b88e-5a34624077f5" />
+
+[Back to Index](#index)
+
+---
