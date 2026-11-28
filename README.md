@@ -86,6 +86,11 @@ Lakshmangarh, Rajasthan
     <td>Illustrate Directed Weighted Graph</td>
     <td><a href="#program-8-illustrate-directed-weighted-graph">Program 8</a></td>
   </tr>
+   <tr>
+    <td>9</td>
+    <td>Implementing BFS</td>
+    <td><a href="#program-9-implementing-bfs">Program 9</a></td>
+  </tr>
   
 </table>
 
@@ -571,3 +576,54 @@ g.print_graph()
 [Back to Index](#index)
 
 ---
+<div style="page-break-after: always;"></div>
+
+# Program 9: Implementing BFS
+
+## Aim
+
+To write a Python program to implement BFS.
+## Program
+
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.add(node)
+
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+
+# Graph representation using adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+print("BFS Traversal:")
+bfs(graph, 'A')
+```
+
+## Sample Output
+
+<img width="191" height="98" alt="image" src="https://github.com/user-attachments/assets/00c13d31-9727-4660-9a76-6cc0a321cf28" />
+
+
+[Back to Index](#index)
+
+---
+
