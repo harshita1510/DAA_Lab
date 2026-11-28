@@ -96,6 +96,16 @@ Lakshmangarh, Rajasthan
     <td>Implementing DFS</td>
     <td><a href="#program-10-implementing-dfs">Program 10</a></td>
   </tr>
+  <tr>
+    <td>11</td>
+    <td>Implementing Dijkstra Function</td>
+    <td><a href="#program-11-implementing-dijkstra-function">Program 11</a></td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>Implementing Bell-Man Ford</td>
+    <td><a href="#program-12-implementing-bell-man-ford">Program 12</a></td>
+  </tr>
   
 </table>
 
@@ -670,6 +680,126 @@ dfs(graph, 'A')
 ## Sample Output
 
 <img width="149" height="113" alt="image" src="https://github.com/user-attachments/assets/34dcd450-7592-436c-b88e-5a34624077f5" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 11: Implementing Dijkstra Function
+
+## Aim
+
+To write a Python program to implement Dijkstra Function.
+## Program
+
+```python
+import heapq
+
+def dijkstra(graph, start):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+
+    priority_queue = [(0, start)]
+
+    while priority_queue:
+        current_distance, current_node = heapq.heappop(priority_queue)
+
+        if current_distance > distances[current_node]:
+            continue
+
+        for neighbor, weight in graph[current_node]:
+            distance = current_distance + weight
+
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(priority_queue, (distance, neighbor))
+
+    return distances
+
+
+# Weighted graph
+graph = {
+    'A': [('B', 4), ('C', 1)],
+    'B': [('A', 4), ('C', 2), ('D', 5)],
+    'C': [('A', 1), ('B', 2), ('D', 8), ('E', 10)],
+    'D': [('B', 5), ('C', 8), ('E', 2)],
+    'E': [('C', 10), ('D', 2)]
+}
+
+source = 'A'
+
+result = dijkstra(graph, source)
+
+print("Shortest distances from source", source)
+
+for node, distance in result.items():
+    print(node, ":", distance)
+```
+
+## Sample Output
+
+<img width="234" height="153" alt="image" src="https://github.com/user-attachments/assets/b6f1c08a-886c-4e57-ae40-0760744cb0d1" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 12: Implementing Bell-Man Ford
+
+## Aim
+
+To write a Python program to implement Bell-Man Ford.
+## Program
+
+```python
+def bellman_ford(vertices, edges, source):
+    distance = [float('inf')] * vertices
+    distance[source] = 0
+
+    # Relax all edges V-1 times
+    for i in range(vertices - 1):
+        for u, v, w in edges:
+            if distance[u] != float('inf') and distance[u] + w < distance[v]:
+                distance[v] = distance[u] + w
+
+    # Check for negative weight cycle
+    for u, v, w in edges:
+        if distance[u] != float('inf') and distance[u] + w < distance[v]:
+            print("Negative weight cycle detected!")
+            return
+
+    # Print shortest distances
+    print("Shortest distances from source:", source)
+    for i in range(vertices):
+        print("Vertex", i, ":", distance[i])
+
+
+# Number of vertices
+vertices = 5
+
+# Edges: (source, destination, weight)
+edges = [
+    (0, 1, -1),
+    (0, 2, 4),
+    (1, 2, 3),
+    (1, 3, 2),
+    (1, 4, 2),
+    (3, 2, 5),
+    (3, 1, 1),
+    (4, 3, -3)
+]
+
+# Starting vertex
+source = 0
+
+bellman_ford(vertices, edges, source)
+```
+
+## Sample Output
+
+<img width="245" height="148" alt="image" src="https://github.com/user-attachments/assets/0383b378-9a3d-4260-be96-54e298a15883" />
 
 [Back to Index](#index)
 
