@@ -1301,6 +1301,33 @@ print("Sorted array:", quick_sort(arr))
 ---
 <div style="page-break-after: always;"></div>
 
+# Program 25: Linear Search.
+## Aim
+
+To write a Python program to implement linear search.
+## Program
+
+```python
+arr = list(map(int, input("Enter array elements: ").split()))
+key = int(input("Enter element to search: "))
+
+for i in range(len(arr)):
+    if arr[i] == key:
+        print("Element found at index", i)
+        break
+else:
+    print("Element not found")
+```
+
+## Sample Output
+
+<img width="259" height="108" alt="image" src="https://github.com/user-attachments/assets/c786a7a1-0857-4dd2-9ee7-2f5572c5c391" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
 # Program 26: Binary Search.
 ## Aim
 
