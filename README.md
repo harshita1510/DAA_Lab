@@ -106,6 +106,21 @@ Lakshmangarh, Rajasthan
     <td>Implementing Bell-Man Ford</td>
     <td><a href="#program-12-implementing-bell-man-ford">Program 12</a></td>
   </tr>
+   <tr>
+    <td>13</td>
+    <td>Dynamic Programming</td>
+    <td><a href="#program-13-dynamic-programming">Program 13</a></td>
+  </tr>
+    <tr>
+    <td>14</td>
+    <td>Recursion</td>
+    <td><a href="#program-14-recursion">Program 14</a></td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>Addition of two numbers</td>
+    <td><a href="#program-15-addition-of-two-numbers">Program 15</a></td>
+  </tr>
   
 </table>
 
@@ -800,6 +815,98 @@ bellman_ford(vertices, edges, source)
 ## Sample Output
 
 <img width="245" height="148" alt="image" src="https://github.com/user-attachments/assets/0383b378-9a3d-4260-be96-54e298a15883" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 13: Dynamic Programming
+## Aim
+
+To write a Python program to implement dynamic programming.
+## Program
+
+```python
+def fibonacci(n):
+    dp = [0] * (n + 1)
+
+    dp[0] = 0
+    if n >= 1:
+        dp[1] = 1
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+
+    return dp[n]
+
+
+n = int(input("Enter number: "))
+
+print("Fibonacci number:", fibonacci(n))
+```
+
+## Sample Output
+
+<img width="173" height="102" alt="image" src="https://github.com/user-attachments/assets/cd79bfa6-784f-41cc-a35c-6a587dcf827d" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 14: Recursion
+## Aim
+
+To write a Python program to implement recursion.
+## Program
+
+```python
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+
+n = int(input("Enter a number: "))
+
+print("Factorial of", n, "is", factorial(n))
+```
+
+## Sample Output
+
+<img width="191" height="92" alt="image" src="https://github.com/user-attachments/assets/059de4d7-dcfe-4137-9e06-71472b45eaba" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 15: Addition of two numbers.
+## Aim
+
+To write a Python program to implement addition of two numbers.
+## Program
+
+```python
+def add(a, b):
+    if b == 0:
+        return a
+    else:
+        return add(a + 1, b - 1)
+
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+
+result = add(num1, num2)
+
+print("Sum =", result)
+```
+
+## Sample Output
+
+<img width="194" height="122" alt="image" src="https://github.com/user-attachments/assets/1064392b-e8f1-46e5-8a2a-4a0453555d01" />
 
 [Back to Index](#index)
 
