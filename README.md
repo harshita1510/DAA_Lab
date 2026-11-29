@@ -118,10 +118,79 @@ Lakshmangarh, Rajasthan
   </tr>
   <tr>
     <td>15</td>
-    <td>Addition of two numbers</td>
+    <td>Addition of Two Numbers</td>
     <td><a href="#program-15-addition-of-two-numbers">Program 15</a></td>
   </tr>
-  
+  <tr>
+    <td>16</td>
+    <td>Largest of Three Numbers</td>
+    <td><a href="#program-16-largest-of-three-numbers">Program 16</a></td>
+  </tr>
+   <tr>
+    <td>17</td>
+    <td>Factorial of a Number</td>
+    <td><a href="#program-17-factorial-of-a-number">Program 17</a></td>
+  </tr>
+  <tr>
+    <td>18</td>
+    <td>Prime Number Check</td>
+    <td><a href="#program-18-prime-number-check">Program 18</a></td>
+  </tr>
+    <tr>
+    <td>19</td>
+    <td>Fibonacci Series</td>
+    <td><a href="#program-19-fibonacci-series">Program 19</a></td>
+  </tr>
+   <tr>
+    <td>20</td>
+    <td>Bubble Sort</td>
+    <td><a href="#program-20-bubble-sort">Program 20</a></td>
+  </tr>
+   <tr>
+    <td>21</td>
+    <td>Selection Sort</td>
+    <td><a href="#program-21-selection-sort">Program 21</a></td>
+  </tr>
+   <tr>
+    <td>22</td>
+    <td>Insertion Sort</td>
+    <td><a href="#program-22-insertion-sort">Program 22</a></td>
+  </tr>
+   <tr>
+    <td>23</td>
+    <td>Merge Sort</td>
+    <td><a href="#program-23-merge-sort">Program 23</a></td>
+  </tr>
+  <tr>
+    <td>24</td>
+    <td>Quick Sort</td>
+    <td><a href="#program-24-quick-sort">Program 24</a></td>
+  </tr>
+  <tr>
+    <td>25</td>
+    <td>Linear Search</td>
+    <td><a href="#program-25-linear-search">Program 25</a></td>
+  </tr>
+   <tr>
+    <td>26</td>
+    <td>Binary Search</td>
+    <td><a href="#program-26-binary-search">Program 26</a></td>
+  </tr>
+  <tr>
+    <td>27</td>
+    <td>Kruskal's Algorithm</td>
+    <td><a href="#program-27-kruskal-algorithm">Program 27</a></td>
+  </tr>
+   <tr>
+    <td>28</td>
+    <td>Prim's Algorithm</td>
+    <td><a href="#program-28-prims-algorithm">Program 28</a></td>
+  </tr>
+  <tr>
+    <td>29</td>
+    <td>Fractional Knapsack using Greedy Algorithm</td>
+    <td><a href="#program-29-fractional-knapsack-using-greedy-algorithm">Program 29</a></td>
+  </tr>
 </table>
 
 
@@ -907,6 +976,554 @@ print("Sum =", result)
 ## Sample Output
 
 <img width="194" height="122" alt="image" src="https://github.com/user-attachments/assets/1064392b-e8f1-46e5-8a2a-4a0453555d01" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 16: Largest of three numbers.
+## Aim
+
+To write a Python program to implement largest of three numbers.
+## Program
+
+```python
+def largest(a, b, c):
+    if a >= b and a >= c:
+        return a
+    elif b >= a and b >= c:
+        return b
+    else:
+        return c
+
+num1 = int(input("Enter first number: "))
+num2 = int(input("Enter second number: "))
+num3 = int(input("Enter third number: "))
+
+result = largest(num1, num2, num3)
+
+print("Largest number is:", result)
+```
+
+## Sample Output
+
+<img width="168" height="130" alt="image" src="https://github.com/user-attachments/assets/0a16d803-2b27-4d24-b381-dad98a68b364" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 17: Factorial of a number.
+## Aim
+
+To write a Python program to implement factorial of a number.
+## Program
+
+```python
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+num = int(input("Enter a number: "))
+
+if num < 0:
+    print("Factorial is not defined for negative numbers")
+else:
+    print("Factorial of", num, "is", factorial(num))
+```
+
+## Sample Output
+
+<img width="167" height="97" alt="image" src="https://github.com/user-attachments/assets/8c178f09-faaf-4926-9d69-586bf99ff3c6" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 18: Prime number check.
+## Aim
+
+To write a Python program to implement prime number check.
+## Program
+
+```python
+def is_prime(n, i=2):
+    if n <= 1:
+        return False
+    if i * i > n:
+        return True
+    if n % i == 0:
+        return False
+    return is_prime(n, i + 1)
+
+
+num = int(input("Enter a number: "))
+
+if is_prime(num):
+    print(num, "is a Prime Number")
+else:
+    print(num, "is not a Prime Number")
+```
+
+## Sample Output
+
+<img width="166" height="102" alt="image" src="https://github.com/user-attachments/assets/fcfd647e-41dc-4f12-b49e-68e1ce2b4160" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 19: Fibonacci Series.
+## Aim
+
+To write a Python program to implement fibonacci series.
+## Program
+
+```python
+def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+
+
+num = int(input("Enter number of terms: "))
+
+print("Fibonacci Series:")
+
+for i in range(num):
+    print(fibonacci(i), end=" ")
+```
+
+## Sample Output
+
+<img width="182" height="104" alt="image" src="https://github.com/user-attachments/assets/35173b4e-26ae-43e8-b54c-bb732567bebd" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 20: Bubble Sort.
+## Aim
+
+To write a Python program to implement bubble sort.
+## Program
+
+```python
+def bubble_sort(arr):
+    n = len(arr)
+
+    for i in range(n):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+    return arr
+
+
+arr = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print("Sorted array:", bubble_sort(arr))
+```
+
+## Sample Output
+
+<img width="320" height="98" alt="image" src="https://github.com/user-attachments/assets/f766f868-4f54-4ebc-a9e9-217644b24e7c" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 21: Selection Sort.
+## Aim
+
+To write a Python program to implement selection sort.
+## Program
+
+```python
+def selection_sort(arr):
+    n = len(arr)
+
+    for i in range(n):
+        min_index = i
+
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+
+    return arr
+
+
+arr = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print("Sorted array:", selection_sort(arr))
+```
+
+## Sample Output
+
+<img width="335" height="92" alt="image" src="https://github.com/user-attachments/assets/ec33a3e3-42ac-4ad6-b9bf-326aeed21c69" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 22: Insertion Sort.
+## Aim
+
+To write a Python program to implement insertion sort.
+## Program
+
+```python
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j = j - 1
+
+        arr[j + 1] = key
+
+    return arr
+
+
+arr = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print("Sorted array:", insertion_sort(arr))
+```
+
+## Sample Output
+
+<img width="326" height="101" alt="image" src="https://github.com/user-attachments/assets/f15a45c0-ebff-4658-9f5c-4ffe53049d89" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 23: Merge Sort.
+## Aim
+
+To write a Python program to implement merge sort.
+## Program
+
+```python
+def merge_sort(arr):
+    if len(arr) > 1:
+        mid = len(arr) // 2
+
+        left = arr[:mid]
+        right = arr[mid:]
+
+        merge_sort(left)
+        merge_sort(right)
+
+        i = j = k = 0
+
+        while i < len(left) and j < len(right):
+            if left[i] < right[j]:
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k] = right[j]
+                j += 1
+            k += 1
+
+        while i < len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+    return arr
+
+
+arr = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print("Sorted array:", merge_sort(arr))
+```
+
+## Sample Output
+
+<img width="308" height="95" alt="image" src="https://github.com/user-attachments/assets/fbf4078e-3c33-4fe2-a382-9c6f22624f8f" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 24: Quick Sort.
+## Aim
+
+To write a Python program to implement quick sort.
+## Program
+
+```python
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[0]
+
+    left = [x for x in arr[1:] if x <= pivot]
+    right = [x for x in arr[1:] if x > pivot]
+
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+
+arr = list(map(int, input("Enter numbers separated by space: ").split()))
+
+print("Sorted array:", quick_sort(arr))
+```
+
+## Sample Output
+
+<img width="303" height="101" alt="image" src="https://github.com/user-attachments/assets/dd2c281c-4368-4656-b306-799f2789b56d" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 26: Binary Search.
+## Aim
+
+To write a Python program to implement binary search.
+## Program
+
+```python
+def binary_search(arr, key):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == key:
+            return mid
+        elif arr[mid] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1
+
+
+arr = list(map(int, input("Enter sorted numbers separated by space: ").split()))
+
+key = int(input("Enter element to search: "))
+
+result = binary_search(arr, key)
+
+if result != -1:
+    print("Element found at index:", result)
+else:
+    print("Element not found")
+```
+
+## Sample Output
+
+<img width="347" height="131" alt="image" src="https://github.com/user-attachments/assets/8b490183-c63e-4e4c-a782-b2c9bedec000" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 27: Kruskal's Algorithm.
+## Aim
+
+To write a Python program to implement kruskal's algorithm.
+## Program
+
+```python
+def find(parent, i):
+    if parent[i] == i:
+        return i
+    return find(parent, parent[i])
+
+
+def union(parent, rank, x, y):
+    root_x = find(parent, x)
+    root_y = find(parent, y)
+
+    if rank[root_x] < rank[root_y]:
+        parent[root_x] = root_y
+    elif rank[root_x] > rank[root_y]:
+        parent[root_y] = root_x
+    else:
+        parent[root_y] = root_x
+        rank[root_x] += 1
+
+
+def kruskal(vertices, edges):
+    edges.sort(key=lambda x: x[2])
+
+    parent = [i for i in range(vertices)]
+    rank = [0] * vertices
+
+    mst = []
+    total_cost = 0
+
+    for u, v, weight in edges:
+        x = find(parent, u)
+        y = find(parent, v)
+
+        if x != y:
+            mst.append((u, v, weight))
+            total_cost += weight
+            union(parent, rank, x, y)
+
+    print("Edges in Minimum Spanning Tree:")
+    for u, v, weight in mst:
+        print(u, "-", v, ":", weight)
+
+    print("Total Minimum Cost:", total_cost)
+
+
+# Number of vertices
+vertices = 4
+
+# Edges: (source, destination, weight)
+edges = [
+    (0, 1, 10),
+    (0, 2, 6),
+    (0, 3, 5),
+    (1, 3, 15),
+    (2, 3, 4)
+]
+
+kruskal(vertices, edges)
+```
+
+## Sample Output
+
+<img width="222" height="148" alt="image" src="https://github.com/user-attachments/assets/17208910-ba75-4740-a144-b4ff9f78e2db" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 28: Prim's Algorithm.
+## Aim
+
+To write a Python program to implement prim's algorithm.
+## Program
+
+```python
+import heapq
+
+def prim(graph, start):
+    visited = set()
+    min_heap = [(0, start, -1)]
+
+    total_cost = 0
+
+    print("Edges in Minimum Spanning Tree:")
+
+    while min_heap:
+        weight, node, parent = heapq.heappop(min_heap)
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+        total_cost += weight
+
+        if parent != -1:
+            print(parent, "-", node, ":", weight)
+
+        for neighbor, edge_weight in graph[node]:
+            if neighbor not in visited:
+                heapq.heappush(min_heap, (edge_weight, neighbor, node))
+
+    if len(visited) != len(graph):
+        print("Graph is disconnected!")
+        return
+
+    print("Total Minimum Cost:", total_cost)
+
+
+# Weighted undirected graph
+graph = {
+    0: [(1, 10), (2, 6), (3, 5)],
+    1: [(0, 10), (3, 15)],
+    2: [(0, 6), (3, 4)],
+    3: [(0, 5), (1, 15), (2, 4)]
+}
+
+prim(graph, 0)
+```
+
+## Sample Output
+
+<img width="245" height="136" alt="image" src="https://github.com/user-attachments/assets/9b71c4fd-7726-49fe-ba24-1c56efdc0ee5" />
+
+[Back to Index](#index)
+
+---
+<div style="page-break-after: always;"></div>
+
+# Program 29: Fractional Knapsack using Greedy Algorithm.
+## Aim
+
+To write a Python program to implement fractional knapsack using greedy algorithm.
+## Program
+
+```python
+def fractional_knapsack(capacity, items):
+    items.sort(key=lambda x: x[1] / x[0], reverse=True)
+
+    total_profit = 0
+
+    for weight, profit in items:
+        if capacity >= weight:
+            capacity -= weight
+            total_profit += profit
+        else:
+            fraction = capacity / weight
+            total_profit += profit * fraction
+            capacity = 0
+            break
+
+    return total_profit
+
+
+# Items: (weight, profit)
+items = [
+    (10, 60),
+    (20, 100),
+    (30, 120)
+]
+
+capacity = 50
+
+max_profit = fractional_knapsack(capacity, items)
+
+print("Maximum Profit:", max_profit)
+```
+
+## Sample Output
+
+<img width="167" height="70" alt="image" src="https://github.com/user-attachments/assets/f4814c4d-7e03-48a8-8158-fccc1c9c5855" />
+
 
 [Back to Index](#index)
 
